@@ -1,40 +1,28 @@
-import AddFood from "./pages/AddFood/AddFood";
-import ListFood from "./pages/ListFood/ListFood";
-import Orders from "./pages/Orders/Orders";
-import Sidebar from "./components/Sidebar/Sidebar";
-import { Routes, Route } from "react-router-dom";
-import Menubar from "./components/Menubar/Menubar";
-import { useState } from "react";
-import { ToastContainer } from 'react-toastify';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./features/auth/pages/Login";
+import { AuthProvider } from "./context/AuthContext";
+import AdminLayout from "./features/admin/layout/AdminLayout";
+import AdminDashboard from "./features/admin/pages/dashboard/AdminDashboard";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import UserList from "./features/admin/pages/users/UserList";
+import RestaurantList from "./features/admin/pages/restaurants/RestaurantList";
 
-const App = () => {
-  const [sidebarVisible, setSidebarVisible] = useState(true);
-
-  const toggleSidebar = () => {
-    setSidebarVisible(!sidebarVisible);
-  };
-
+function App() {
   return (
-    <div className="d-flex" id="wrapper">
-      {/* Sidebar */}
-      <Sidebar sidebarVisible={sidebarVisible} />
-      {/* Page content wrapper */}
-      <div id="page-content-wrapper">
-        {/* Top navigation */}
-        <Menubar toggleSidebar={toggleSidebar} />
-        <ToastContainer/>
-        {/* Page content */}
-        <div className="container-fluid">
-          <Routes>
-            <Route path="/add" element={<AddFood />} />
-            <Route path="/List" element={<ListFood />} />
-            <Route path="/orders" element={<Orders />} />
-            <Route path="/" element={<ListFood />} />
-          </Routes>
-        </div>
-      </div>
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+            <Route path="/dashboard" element={<AdminDashboard />} />
+            <Route path="/users" element={<UserList />} />
+            <Route path="/restaurants" element={<RestaurantList />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
-};
+}
 
 export default App;
