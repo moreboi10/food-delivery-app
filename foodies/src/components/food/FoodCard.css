@@ -1,0 +1,99 @@
+.food-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.food-card > a {
+  display: block;
+  overflow: hidden;
+}
+
+.food-card-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: var(--wine-950);
+  transition: transform 400ms ease;
+}
+
+.food-card > a:hover .food-card-image {
+  transform: scale(1.04);
+}
+
+.food-card-content {
+  display: flex;
+  min-height: 230px;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.food-category-pill {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--color-gold);
+  background: var(--color-obsidian);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.food-card-title {
+  margin: 12px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.08;
+}
+
+.food-card-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.food-card-title a:hover {
+  color: var(--color-gold);
+}
+
+.food-card-description {
+  display: -webkit-box;
+  min-height: 42px;
+  overflow: hidden;
+  margin: 0 0 18px;
+  color: var(--color-muted);
+  font-size: 0.87rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.food-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.food-card-price {
+  color: var(--color-gold);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.food-add-button {
+  min-height: 39px;
+  padding-inline: 14px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 440px) {
+  .food-card-content {
+    min-height: 0;
+  }
+
+  .food-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

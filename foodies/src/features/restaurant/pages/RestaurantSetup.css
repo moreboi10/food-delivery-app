@@ -1,0 +1,126 @@
+.restaurant-setup-page {
+  padding-block: 40px;
+}
+
+.restaurant-setup-card {
+  width: min(100%, 560px);
+}
+
+.restaurant-setup-badge {
+  width: fit-content;
+  margin: 0 auto 18px;
+  padding: 7px 12px;
+  border: 1px solid rgb(255 198 83 / 25%);
+  border-radius: 999px;
+  color: var(--color-gold);
+  background: rgb(255 198 83 / 8%);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.restaurant-setup-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  place-items: center;
+  border: 1px solid rgb(255 198 83 / 20%);
+  border-radius: 15px;
+  color: var(--color-gold);
+  background: var(--color-obsidian);
+}
+
+.restaurant-setup-card .auth-subtitle {
+  margin-bottom: 22px;
+}
+
+.business-hours-section {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-obsidian);
+}
+
+.business-hours-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.business-hours-heading p {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+}
+
+.business-hours-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.business-hours-preset {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 999px;
+  color: rgb(255 255 255 / 78%);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.business-hours-preset:hover {
+  border-color: rgb(255 198 83 / 40%);
+}
+
+.business-hours-preset.active,
+.business-hours-preset.active:hover {
+  border-color: var(--color-gold);
+  color: var(--color-obsidian);
+  background: var(--color-gold);
+}
+
+.business-hours-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.business-hours-summary {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.restaurant-setup-card .auth-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 10px;
+  outline: none;
+  color: var(--color-text);
+  background: var(--color-obsidian);
+  font: inherit;
+  font-weight: 400;
+}
+
+.restaurant-setup-card .auth-field select:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgb(255 198 83 / 13%);
+}
+
+@media (max-width: 480px) {
+  .business-hours-times {
+    grid-template-columns: 1fr;
+  }
+}

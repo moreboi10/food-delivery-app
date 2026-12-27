@@ -1,0 +1,46 @@
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(95 23 27 / 60%);
+  border-radius: 18px;
+  background: var(--wine-700);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 18%);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.spotlight-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgb(255 198 83 / 12%),
+    rgb(114 28 32 / 10%),
+    transparent 66%
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: rgb(255 198 83 / 28%);
+  background: var(--wine-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,52 @@
+.auth-role-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.auth-role-option {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  color: rgb(255 255 255 / 72%);
+  background: var(--obsidian);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.auth-role-option.active-user,
+.auth-role-option.active-restaurant {
+  border-color: var(--color-gold);
+  color: var(--color-obsidian);
+  background: var(--color-gold);
+}
+
+.auth-role-option:not(.active-user):not(.active-restaurant):hover {
+  border-color: rgb(255 198 83 / 50%);
+  color: var(--color-text);
+}
+
+.auth-role-option:focus-visible {
+  outline: 3px solid rgb(255 198 83 / 28%);
+  outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+  .auth-role-toggle {
+    gap: 7px;
+  }
+
+  .auth-role-option {
+    gap: 6px;
+    padding: 8px 6px;
+    font-size: 0.82rem;
+  }
+}

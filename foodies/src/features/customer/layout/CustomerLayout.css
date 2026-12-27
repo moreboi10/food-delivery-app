@@ -1,0 +1,40 @@
+.customer-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  color: var(--color-text);
+  background: var(--color-burgundy);
+}
+
+.customer-main {
+  width: 100%;
+  flex: 1;
+}
+
+.home-page {
+  max-width: 1440px;
+  padding-bottom: 52px;
+}
+
+.home-featured {
+  padding: 10px 0 0;
+}
+
+.home-featured > .eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-gold);
+}
+
+.home-featured h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.site-footer {
+  padding: 26px 16px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  background: var(--color-obsidian);
+  text-align: center;
+}

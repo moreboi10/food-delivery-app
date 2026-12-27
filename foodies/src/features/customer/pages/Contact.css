@@ -1,0 +1,46 @@
+.contact-form {
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: rgb(255 255 255 / 86%);
+  font-weight: 600;
+}
+
+.contact-form .custom-input,
+.contact-form .form-control {
+  min-height: 46px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 10px;
+  color: var(--color-text);
+  background: var(--color-obsidian);
+}
+
+.contact-form .custom-input::placeholder {
+  color: rgb(255 255 255 / 42%);
+}
+
+.contact-form .custom-input:focus,
+.contact-form .form-control:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgb(255 198 83 / 13%);
+}
+
+.contact-form .btn-primary {
+  border-color: var(--color-gold);
+  border-radius: 999px;
+  color: var(--color-obsidian);
+  background: var(--color-gold);
+  font-weight: 700;
+}
+
+.contact-form .btn-primary:hover {
+  border-color: var(--amber);
+  color: var(--color-obsidian);
+  background: var(--amber);
+}

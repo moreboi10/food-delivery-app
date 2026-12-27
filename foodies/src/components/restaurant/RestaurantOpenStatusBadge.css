@@ -1,0 +1,19 @@
+.restaurant-open-status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.restaurant-hours-open {
+  color: #a7f0c8;
+  background: rgb(27 124 75 / 24%);
+}
+
+.restaurant-hours-closed {
+  color: var(--color-muted);
+  background: rgb(255 255 255 / 9%);
+}

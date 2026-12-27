@@ -1,0 +1,179 @@
+.restaurant-orders-page {
+  padding-top: 18px;
+  padding-bottom: 48px;
+}
+
+.restaurant-orders-heading {
+  margin-bottom: 24px;
+}
+
+.restaurant-orders-heading h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(2rem, 5vw, 3.3rem);
+}
+
+.restaurant-order-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.restaurant-order-filters button {
+  padding: 8px 13px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  color: rgb(255 255 255 / 82%);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.restaurant-order-filters button.active {
+  border-color: var(--color-gold);
+  color: var(--color-obsidian);
+  background: var(--color-gold);
+  font-weight: 700;
+}
+
+.restaurant-order-list {
+  display: grid;
+  gap: 16px;
+}
+
+.restaurant-order-card {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.restaurant-order-card-heading,
+.restaurant-order-card-footer,
+.restaurant-order-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.restaurant-order-card-heading {
+  margin-bottom: 18px;
+}
+
+.restaurant-order-id {
+  color: var(--color-text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.restaurant-order-status {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.restaurant-status-pending,
+.restaurant-status-processing {
+  color: #ffe1a0;
+  background: rgb(255 198 83 / 14%);
+}
+
+.restaurant-status-active,
+.restaurant-status-unknown {
+  color: var(--color-muted);
+  background: rgb(255 255 255 / 9%);
+}
+
+.restaurant-status-delivered {
+  color: #a7f0c8;
+  background: rgb(27 124 75 / 24%);
+}
+
+.restaurant-order-customer {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 10px;
+  background: var(--color-obsidian);
+}
+
+.restaurant-order-customer p {
+  margin: 0;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.restaurant-order-customer strong {
+  color: var(--color-text);
+}
+
+.restaurant-order-items {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+  color: var(--color-muted);
+  list-style: none;
+}
+
+.restaurant-order-items li span:last-child {
+  color: var(--color-text);
+}
+
+.restaurant-order-card-footer {
+  padding-top: 15px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  color: var(--color-gold);
+}
+
+.restaurant-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.restaurant-order-actions button {
+  padding: 9px 13px;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  color: var(--color-obsidian);
+  background: var(--color-gold);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.restaurant-order-actions button.reject {
+  border-color: rgb(255 116 116 / 40%);
+  color: #ffb2b2;
+  background: transparent;
+}
+
+.restaurant-order-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.restaurant-orders-error {
+  margin-bottom: 18px;
+  padding: 13px;
+  border: 1px solid rgb(255 116 116 / 32%);
+  border-radius: 10px;
+  color: #ffb2b2;
+  background: rgb(140 35 35 / 18%);
+}
+
+@media (max-width: 640px) {
+  .restaurant-order-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .restaurant-order-actions {
+    justify-content: flex-start;
+  }
+}

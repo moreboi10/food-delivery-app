@@ -1,40 +1,118 @@
-// import React from 'react'
-import Menubar from './components/Menubar/Menubar.jsx'
-import {Route,Routes} from 'react-router-dom';
-import Home from './pages/Home/Home.jsx'
-import Contact from './pages/Contact/Contact.jsx'
-import ExploreFood from './pages/ExploreFood/ExploreFood.jsx'
-import FoodDetails from './pages/FoodDetails/FoodDetails.jsx';
-import Cart from './pages/Cart/Cart.jsx';
-import PlaceOrder from './pages/PlaceOrder/PlaceOrder.jsx';
-import Login from './components/Login/Login.jsx';
-import Register from './components/Register/Register.jsx';
-import { ToastContainer} from 'react-toastify';
-import MyOrders from './pages/MyOrders/MyOrders.jsx';
-import { useContext } from 'react';
-import { StoreContext } from './context/StoreContext.jsx';
+import { lazy, Suspense } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "./context/AuthContext.jsx";
+import Loader from "./components/common/Loader.jsx";
+import CustomerLayout from "./features/customer/layout/CustomerLayout.jsx";
+import RestaurantLayout from "./features/restaurant/layout/RestaurantLayout.jsx";
+import RoleRoute from "./routes/RoleRoute.jsx";
 
+const ForgotPassword = lazy(() => import("./features/auth/pages/ForgotPassword.jsx"));
+const Login = lazy(() => import("./features/auth/pages/Login.jsx"));
+const Register = lazy(() => import("./features/auth/pages/Register.jsx"));
+const Cart = lazy(() => import("./features/customer/pages/Cart.jsx"));
+const Checkout = lazy(() => import("./features/customer/pages/Checkout.jsx"));
+const Contact = lazy(() => import("./features/customer/pages/Contact.jsx"));
+const Home = lazy(() => import("./features/customer/pages/Home.jsx"));
+const FoodMenu = lazy(() => import("./features/customer/pages/FoodMenu.jsx"));
+const FoodDetails = lazy(() => import("./features/customer/pages/FoodDetails.jsx"));
+const Orders = lazy(() => import("./features/customer/pages/Orders.jsx"));
+const Profile = lazy(() => import("./features/customer/pages/Profile.jsx"));
+const RestaurantDashboard = lazy(() =>
+  import("./features/restaurant/pages/RestaurantDashboard.jsx"),
+);
+const ManageFoods = lazy(() => import("./features/restaurant/pages/ManageFoods.jsx"));
+const RestaurantOrders = lazy(() =>
+  import("./features/restaurant/pages/RestaurantOrders.jsx"),
+);
+const RestaurantSetup = lazy(() =>
+  import("./features/restaurant/pages/RestaurantSetup.jsx"),
+);
 
 const App = () => {
- const {token} =  useContext(StoreContext);
+  const { isAuthenticated, role, roleLoading, restaurantId } = useAuth();
+  if (roleLoading) {
+    return <Loader label="Checking your account..." />;
+  }
+
+  const homeForRole =
+    role === "RESTAURANT"
+      ? restaurantId
+        ? "/restaurant/dashboard"
+        : "/restaurant/setup"
+      : "/";
+
   return (
-    <div>
-      <Menubar/>
-      <ToastContainer/>
+    <Suspense fallback={<Loader label="Loading page..." />}>
       <Routes>
-          <Route path ='/' element={<Home/>}/>
-          <Route path ='/contact' element={<Contact/>}/>
-          <Route path ='/explore' element={<ExploreFood/>}/>
-          <Route path ='/food/:id' element={<FoodDetails/>}/>
-          <Route path ='/cart' element={<Cart/>}/>
-          <Route path ='/order' element={token?<PlaceOrder/>:<Login/>}/>
-          <Route path ='/login' element={token?<Home/>:<Login/>}/>
-          <Route path ='/register' element={token?<Home/>:<Register/>}/>
-          <Route path ='/myorders' element={token?<MyOrders/>:<Login/>}/>
+        <Route element={<CustomerLayout />}>
+          <Route index element={<Home />} />
+          <Route path="menu" element={<FoodMenu />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="food/:id" element={<FoodDetails />} />
+          <Route path="explore" element={<Navigate to="/menu" replace />} />
+        </Route>
 
+        <Route
+          path="/login"
+          element={
+            isAuthenticated ? (
+              <Navigate to={homeForRole} replace />
+            ) : (
+              <Login />
+            )
+          }
+        />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route
+          path="/register"
+          element={
+            isAuthenticated ? (
+              <Navigate to={homeForRole} replace />
+            ) : (
+              <Register />
+            )
+          }
+        />
+
+        <Route
+          path="/restaurant/setup"
+          element={
+            <RoleRoute allowedRoles={["RESTAURANT"]}>
+              <RestaurantSetup />
+            </RoleRoute>
+          }
+        />
+
+        <Route element={<RoleRoute allowedRoles={["USER"]}><CustomerLayout /></RoleRoute>}>
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order" element={<Navigate to="/checkout" replace />} />
+          <Route path="/myorders" element={<Navigate to="/orders" replace />} />
+        </Route>
+
+        <Route
+          element={
+            <RoleRoute allowedRoles={["RESTAURANT"]}>
+              <RestaurantLayout />
+            </RoleRoute>
+          }
+        >
+          <Route path="/restaurant/dashboard" element={<RestaurantDashboard />} />
+          <Route path="/restaurant/foods" element={<ManageFoods />} />
+          <Route path="/restaurant/orders" element={<RestaurantOrders />} />
+        </Route>
+
+        <Route
+          path="*"
+          element={
+            <Navigate to={homeForRole} replace />
+          }
+        />
       </Routes>
-    </div>
-  )
-}
+    </Suspense>
+  );
+};
 
-export default App
+export default App;
